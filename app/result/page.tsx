@@ -47,9 +47,9 @@ function ResultPageContent() {
   const [islandRank, setIslandRank] = useState<{ rank: number | null; total: number } | null>(null);
   const [provinceRank, setProvinceRank] = useState<{ rank: number | null; total: number } | null>(null);
   const [districtRank, setDistrictRank] = useState<{ rank: number | null; total: number } | null>(null);
-  
+
   const [subjectRanks, setSubjectRanks] = useState<Record<string, { island: number; province: number; district: number; total: number }>>({});
-  
+
   const [loadingRanks, setLoadingRanks] = useState(false);
   const [viewMode, setViewMode] = useState<'total_marks' | 'iq_marks' | 'gk_marks' | 'lang_marks'>('total_marks');
   const rankingScope: 'general' = 'general';
@@ -75,17 +75,17 @@ function ResultPageContent() {
       // 2. Fetch Ranks for EACH Subject
       const subjResults: Record<string, any> = {};
       await Promise.all(allResults.map(async (res) => {
-         const [sIsland, sProvince, sDistrict] = await Promise.all([
-            getStudentRank(res.id, "island", mode, "subject"),
-            getStudentRank(res.id, "province", mode, "subject"),
-            getStudentRank(res.id, "district", mode, "subject")
-         ]);
-         subjResults[res.subject] = {
-            island: sIsland.rank,
-            province: sProvince.rank,
-            district: sDistrict.rank,
-            total: sIsland.totalCandidates
-         };
+        const [sIsland, sProvince, sDistrict] = await Promise.all([
+          getStudentRank(res.id, "island", mode, "subject"),
+          getStudentRank(res.id, "province", mode, "subject"),
+          getStudentRank(res.id, "district", mode, "subject")
+        ]);
+        subjResults[res.subject] = {
+          island: sIsland.rank,
+          province: sProvince.rank,
+          district: sDistrict.rank,
+          total: sIsland.totalCandidates
+        };
       }));
       setSubjectRanks(subjResults);
       // 3. Fetch Category Peaks
@@ -179,8 +179,8 @@ function ResultPageContent() {
           <p className="text-slate-500 font-bold mb-12 leading-relaxed text-xl opacity-70 max-w-md">
             {error || "The identity credentials provided do not match any candidates in our secure national merit database."}
           </p>
-          <Button 
-            onClick={() => window.history.back()} 
+          <Button
+            onClick={() => window.history.back()}
             className="w-full h-20 rounded-[2.5rem] bg-rose-600 text-white text-lg font-black hover:bg-rose-700 transition-all shadow-[0_20px_40px_rgba(225,29,72,0.2)] hover:-translate-y-1 active:translate-y-0"
           >
             ← Attempt New Search
@@ -195,32 +195,32 @@ function ResultPageContent() {
 
   return (
     <div className="w-full max-w-5xl mx-auto py-4 md:py-8 px-2 sm:px-6 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      
+
       {/* COMPACT STUDENT PROFILE CARD */}
       <div className="bg-white rounded-[2rem] p-5 md:p-10 shadow-xl ring-1 ring-rose-100 relative overflow-hidden transition-all duration-500 border border-white">
         <div className="absolute top-0 right-0 w-64 h-64 bg-rose-50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
-        
+
         <div className="flex flex-col md:flex-row items-center gap-6 relative z-10">
           <div className="relative">
             <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-slate-100 flex items-center justify-center text-slate-800 border-4 border-white shadow-lg overflow-hidden">
               <User className="w-12 h-12 md:w-16 md:h-16" />
             </div>
           </div>
-          
+
           <div className="flex-1 text-center md:text-left space-y-4">
             <div>
               <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-3">
                 <Badge className="text-[8px] font-black uppercase tracking-widest bg-blue-600 text-white border-0 px-3 py-1">
-                   {data.language || 'Sinhala'} Medium
+                  {data.language || 'Sinhala'} Medium
                 </Badge>
               </div>
               <div className="flex items-center justify-center md:justify-start gap-3 flex-wrap">
-                 <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-none">{data.name}</h2>
-                 <ShieldCheck className="w-5 h-5 text-rose-500" />
+                <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-none">{data.name}</h2>
+                <ShieldCheck className="w-5 h-5 text-rose-500" />
               </div>
               <p className="text-rose-600/60 font-black text-lg md:text-xl tracking-tight mt-1">Registry: {data.nic}</p>
             </div>
-            
+
             <div className="flex flex-wrap justify-center md:justify-start gap-3">
               <div className="flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-xl ring-1 ring-rose-50 shadow-sm">
                 <MapPin className="w-4 h-4 text-rose-500" />
@@ -247,7 +247,7 @@ function ResultPageContent() {
         </div>
 
         <div className="p-6 md:p-12 relative flex flex-col items-center">
-          
+
           {/* COMPACT AGGREGATE BADGE - POSITIONED TOP TO PREVENT OVERLAP */}
           <div className="mb-12 relative z-20">
             <div className="relative group/agg cursor-default">
@@ -263,13 +263,12 @@ function ResultPageContent() {
             </div>
           </div>
 
-          <div className={`grid grid-cols-1 ${
-            enabledSubjectsCount === 1 
-              ? 'max-w-md mx-auto' 
-              : enabledSubjectsCount === 2 
-              ? 'md:grid-cols-2 max-w-2xl mx-auto' 
-              : 'md:grid-cols-3'
-          } gap-8 w-full items-center`}>
+          <div className={`grid grid-cols-1 ${enabledSubjectsCount === 1
+              ? 'max-w-md mx-auto'
+              : enabledSubjectsCount === 2
+                ? 'md:grid-cols-2 max-w-2xl mx-auto'
+                : 'md:grid-cols-3'
+            } gap-8 w-full items-center`}>
             {/* IQ Assessment */}
             {subjectIqEnabled && (
               <div className="space-y-4">
@@ -323,7 +322,7 @@ function ResultPageContent() {
               <div className="space-y-4">
                 <div className="flex justify-between items-end border-b border-rose-50 pb-3">
                   <div className="space-y-1">
-                    <h4 className="text-base font-black text-slate-800 tracking-tight uppercase">භාෂා හැකියාව</h4>
+                    <h4 className="text-base font-black text-slate-800 tracking-tight uppercase">අවබෝධය</h4>
                     <p className="text-slate-400 font-black text-xs tracking-tight">Official Score: <span className="text-slate-900 text-xl">{data.lang_marks ?? 0}</span> / 100</p>
                   </div>
                   {(data.lang_marks ?? 0) >= 40 && <ShieldCheck className="w-5 h-5 text-emerald-500 mb-1" />}
@@ -351,16 +350,15 @@ function ResultPageContent() {
               { id: 'total_marks', label: 'Overall Result', enabled: true },
               { id: 'iq_marks', label: 'IQ Assessment', enabled: subjectIqEnabled },
               { id: 'gk_marks', label: 'GK Assessment', enabled: subjectGkEnabled },
-              { id: 'lang_marks', label: 'භාෂා හැකියාව', enabled: subjectLangEnabled }
+              { id: 'lang_marks', label: 'අවබෝධය', enabled: subjectLangEnabled }
             ].filter(m => m.enabled).map((mode) => (
               <button
                 key={mode.id}
                 onClick={() => setViewMode(mode.id as any)}
-                className={`px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
-                  viewMode === mode.id
-                  ? 'bg-rose-600 text-white shadow-lg'
-                  : 'text-slate-400 hover:bg-rose-50'
-                }`}
+                className={`px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${viewMode === mode.id
+                    ? 'bg-rose-600 text-white shadow-lg'
+                    : 'text-slate-400 hover:bg-rose-50'
+                  }`}
               >
                 {mode.label}
               </button>
@@ -376,77 +374,77 @@ function ResultPageContent() {
 
           {/* NATIONAL RANKINGS LIST (BOTTOM-UP) */}
           <div className="w-full space-y-16">
-             
-             {/* 1. NATIONAL RANKINGS */}
-             <div className="space-y-6">
-                <div className="flex items-center gap-3">
-                   <Globe className="w-6 h-6 text-slate-600" />
-                   <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">
-                     NATIONAL RANKINGS
-                   </h3>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {[
-                    { label: 'Island', icon: Trophy, rank: islandRank?.rank, total: islandRank?.total },
-                    { label: 'Province', icon: Globe, rank: provinceRank?.rank, total: provinceRank?.total },
-                    { label: 'District', icon: PieChart, rank: districtRank?.rank, total: districtRank?.total }
-                  ].map((item, idx) => (
-                    <div key={idx} className="bg-white p-6 rounded-3xl shadow-md border border-slate-100 flex items-center gap-6 group hover:border-slate-300 transition-all duration-500">
-                      <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-600 group-hover:rotate-12 transition-transform">
-                        <item.icon className="w-8 h-8" />
-                      </div>
-                      <div className="space-y-1">
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{item.label} Rank</p>
-                        <p className="text-3xl font-black text-slate-900 leading-none">
-                          {loadingRanks ? <Loader2 className="w-6 h-6 animate-spin text-slate-100" /> : item.rank ? item.rank.toString().padStart(2, '0') : '--'}
-                        </p>
-                      </div>
+
+            {/* 1. NATIONAL RANKINGS */}
+            <div className="space-y-6">
+              <div className="flex items-center gap-3">
+                <Globe className="w-6 h-6 text-slate-600" />
+                <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">
+                  NATIONAL RANKINGS
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  { label: 'Island', icon: Trophy, rank: islandRank?.rank, total: islandRank?.total },
+                  { label: 'Province', icon: Globe, rank: provinceRank?.rank, total: provinceRank?.total },
+                  { label: 'District', icon: PieChart, rank: districtRank?.rank, total: districtRank?.total }
+                ].map((item, idx) => (
+                  <div key={idx} className="bg-white p-6 rounded-3xl shadow-md border border-slate-100 flex items-center gap-6 group hover:border-slate-300 transition-all duration-500">
+                    <div className="w-14 h-14 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-600 group-hover:rotate-12 transition-transform">
+                      <item.icon className="w-8 h-8" />
                     </div>
-                  ))}
-                </div>
-             </div>
-
-             {/* 2. SUBJECT SPECIFIC RANKINGS */}
-             {Object.keys(subjectRanks).filter(s => s && s !== "General").map((subject) => {
-                const ranks = subjectRanks[subject];
-                return (
-                  <div key={subject} className="space-y-6">
-                     <div className="flex items-center gap-3">
-                        <Award className="w-6 h-6 text-rose-500" />
-                        <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">SUBJECT RANKING: {subject}</h3>
-                     </div>
-                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {[
-                          { label: 'Island', icon: Trophy, rank: ranks.island },
-                          { label: 'Province', icon: Globe, rank: ranks.province },
-                          { label: 'District', icon: PieChart, rank: ranks.district }
-                        ].map((item, idx) => (
-                          <div key={idx} className="bg-slate-50/50 p-6 rounded-3xl border border-dashed border-rose-200 flex items-center gap-6">
-                            <div className="w-14 h-14 rounded-2xl bg-white border border-rose-50 flex items-center justify-center text-rose-400">
-                              <item.icon className="w-8 h-8" />
-                            </div>
-                            <div className="space-y-1">
-                               <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{item.label} Rank</p>
-                               <p className="text-3xl font-black text-slate-700 leading-none">
-                                 {loadingRanks ? <Loader2 className="w-6 h-6 animate-spin text-rose-100" /> : item.rank ? item.rank.toString().padStart(2, '0') : '--'}
-                               </p>
-
-                            </div>
-                          </div>
-                        ))}
-                     </div>
+                    <div className="space-y-1">
+                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{item.label} Rank</p>
+                      <p className="text-3xl font-black text-slate-900 leading-none">
+                        {loadingRanks ? <Loader2 className="w-6 h-6 animate-spin text-slate-100" /> : item.rank ? item.rank.toString().padStart(2, '0') : '--'}
+                      </p>
+                    </div>
                   </div>
-                );
-             })}
+                ))}
+              </div>
+            </div>
+
+            {/* 2. SUBJECT SPECIFIC RANKINGS */}
+            {Object.keys(subjectRanks).filter(s => s && s !== "General").map((subject) => {
+              const ranks = subjectRanks[subject];
+              return (
+                <div key={subject} className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Award className="w-6 h-6 text-rose-500" />
+                    <h3 className="text-xl font-black text-slate-900 uppercase tracking-tight">SUBJECT RANKING: {subject}</h3>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {[
+                      { label: 'Island', icon: Trophy, rank: ranks.island },
+                      { label: 'Province', icon: Globe, rank: ranks.province },
+                      { label: 'District', icon: PieChart, rank: ranks.district }
+                    ].map((item, idx) => (
+                      <div key={idx} className="bg-slate-50/50 p-6 rounded-3xl border border-dashed border-rose-200 flex items-center gap-6">
+                        <div className="w-14 h-14 rounded-2xl bg-white border border-rose-50 flex items-center justify-center text-rose-400">
+                          <item.icon className="w-8 h-8" />
+                        </div>
+                        <div className="space-y-1">
+                          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{item.label} Rank</p>
+                          <p className="text-3xl font-black text-slate-700 leading-none">
+                            {loadingRanks ? <Loader2 className="w-6 h-6 animate-spin text-rose-100" /> : item.rank ? item.rank.toString().padStart(2, '0') : '--'}
+                          </p>
+
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
       {/* Compact Return Link */}
       <div className="flex justify-center pt-8">
-        <Button 
-          onClick={() => window.history.back()} 
-          variant="ghost" 
+        <Button
+          onClick={() => window.history.back()}
+          variant="ghost"
           className="text-rose-900/30 font-black tracking-widest uppercase text-[10px] hover:bg-rose-50 hover:text-rose-600 h-12 px-10 rounded-full transition-all"
         >
           &larr; Return to Search
@@ -464,8 +462,8 @@ export default function ResultPage() {
       <Suspense fallback={
         <div className="p-20 flex flex-col items-center justify-center min-h-screen gap-10 bg-white">
           <div className="w-20 h-20 relative">
-             <div className="absolute inset-0 border-4 border-rose-100 rounded-full" />
-             <div className="absolute inset-0 border-4 border-rose-600 rounded-full border-t-transparent animate-spin" />
+            <div className="absolute inset-0 border-4 border-rose-100 rounded-full" />
+            <div className="absolute inset-0 border-4 border-rose-600 rounded-full border-t-transparent animate-spin" />
           </div>
           <p className="font-black text-rose-900/20 uppercase tracking-[0.6em] text-[11px] animate-pulse italic">Establishing Secure Protocol</p>
         </div>

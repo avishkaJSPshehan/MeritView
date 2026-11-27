@@ -178,7 +178,7 @@ export default function Leaderboard() {
               { v: "district", l: "District", show: true },
               { v: "iq_ranking", l: "IQ (බුද්ධි)", show: subjectIqEnabled },
               { v: "gk_ranking", l: "GK (සාමාන්‍ය)", show: subjectGkEnabled },
-              { v: "lang_ranking", l: "භාෂා හැකියාව", show: subjectLangEnabled }
+              { v: "lang_ranking", l: "අවබෝධය", show: subjectLangEnabled }
             ].filter(tab => tab.show).map((tab) => (
               <TabsTrigger
                 key={tab.v}
@@ -252,9 +252,9 @@ export default function Leaderboard() {
                         <TableRow
                           key={index}
                           className={`group transition-all border-b border-neutral-100 last:border-0 ${student.rank === 1 ? 'bg-amber-50/40 hover:bg-amber-50' :
-                              student.rank === 2 ? 'bg-slate-50/40 hover:bg-slate-50' :
-                                student.rank === 3 ? 'bg-orange-50/40 hover:bg-orange-50' :
-                                  'hover:bg-primary/5'
+                            student.rank === 2 ? 'bg-slate-50/40 hover:bg-slate-50' :
+                              student.rank === 3 ? 'bg-orange-50/40 hover:bg-orange-50' :
+                                'hover:bg-primary/5'
                             }`}
                         >
                           <TableCell className="py-8">
@@ -269,8 +269,8 @@ export default function Leaderboard() {
                                   <span className="text-xl">#{student.rank}</span>
                                   <div className="absolute -top-2 -right-2 bg-white rounded-full p-1.5 shadow-lg border border-neutral-100">
                                     <Trophy className={`w-3.5 h-3.5 ${student.rank === 1 ? 'text-amber-500' :
-                                        student.rank === 2 ? 'text-slate-400' :
-                                          'text-orange-400'
+                                      student.rank === 2 ? 'text-slate-400' :
+                                        'text-orange-400'
                                       }`} />
                                   </div>
                                 </div>
@@ -297,9 +297,9 @@ export default function Leaderboard() {
                           </TableCell>
                           <TableCell className="text-right pr-12">
                             <span className={`inline-block py-2 px-6 rounded-2xl font-black text-2xl tabular-nums shadow-sm transition-all ${student.rank === 1 ? 'bg-amber-500 text-white scale-110 shadow-amber-200' :
-                                student.rank === 2 ? 'bg-slate-400 text-white scale-105 shadow-slate-200' :
-                                  student.rank === 3 ? 'bg-orange-400 text-white scale-105 shadow-orange-200' :
-                                    'bg-neutral-100 text-foreground group-hover:bg-primary/10'
+                              student.rank === 2 ? 'bg-slate-400 text-white scale-105 shadow-slate-200' :
+                                student.rank === 3 ? 'bg-orange-400 text-white scale-105 shadow-orange-200' :
+                                  'bg-neutral-100 text-foreground group-hover:bg-primary/10'
                               }`}>
                               {activeTab === "iq_ranking" ? (student.iq_marks ?? 0) :
                                 activeTab === "gk_ranking" ? (student.gk_marks ?? 0) :
@@ -319,9 +319,9 @@ export default function Leaderboard() {
                     <div
                       key={index}
                       className={`p-5 flex items-center gap-5 transition-colors ${student.rank === 1 ? 'bg-amber-50/30' :
-                          student.rank === 2 ? 'bg-slate-50/30' :
-                            student.rank === 3 ? 'bg-orange-50/30' :
-                              'active:bg-neutral-50'
+                        student.rank === 2 ? 'bg-slate-50/30' :
+                          student.rank === 3 ? 'bg-orange-50/30' :
+                            'active:bg-neutral-50'
                         }`}
                     >
                       <div className="flex-shrink-0 w-14 text-center">
@@ -358,9 +358,9 @@ export default function Leaderboard() {
 
                       <div className="flex-shrink-0">
                         <div className={`px-4 py-2 rounded-xl font-black text-lg tabular-nums shadow-sm ${student.rank === 1 ? 'bg-amber-500 text-white' :
-                            student.rank === 2 ? 'bg-slate-400 text-white' :
-                              student.rank === 3 ? 'bg-orange-400 text-white' :
-                                'bg-neutral-100 text-foreground'
+                          student.rank === 2 ? 'bg-slate-400 text-white' :
+                            student.rank === 3 ? 'bg-orange-400 text-white' :
+                              'bg-neutral-100 text-foreground'
                           }`}>
                           {activeTab === "iq_ranking" ? (student.iq_marks ?? 0) :
                             activeTab === "gk_ranking" ? (student.gk_marks ?? 0) :
