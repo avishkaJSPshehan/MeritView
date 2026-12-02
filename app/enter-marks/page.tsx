@@ -80,7 +80,7 @@ export default function EnterMarks() {
     if (subjectConfig.lang && (langRaw === null || langRaw === "" || !isValid(langMarks))) {
       setMessage({
         type: 'error',
-        text: 'ඇතුලත්කල අවබෝධය ලකුණ වලංගු ලකුනක් නොවේ (0-100 අතර ඉරට්ටේ සංඛ්‍යාවක් විය යුතුය).'
+        text: 'ඇතුලත්කල භාෂා හැකියාව ලකුණ වලංගු ලකුනක් නොවේ (0-100 අතර ඉරට්ටේ සංඛ්‍යාවක් විය යුතුය).'
       });
       setLoading(false);
       return;
@@ -267,7 +267,7 @@ export default function EnterMarks() {
                 {subjectConfig.lang && (
                   <div className="space-y-3">
                     <Label htmlFor="lang_marks" className="text-sm font-bold uppercase tracking-wider text-muted-foreground ml-1">
-                      අවබෝධය
+                      භාෂා හැකියාව
                     </Label>
                     <Input
                       id="lang_marks"

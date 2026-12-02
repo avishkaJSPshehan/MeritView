@@ -322,7 +322,7 @@ function ResultPageContent() {
               <div className="space-y-4">
                 <div className="flex justify-between items-end border-b border-rose-50 pb-3">
                   <div className="space-y-1">
-                    <h4 className="text-base font-black text-slate-800 tracking-tight uppercase">අවබෝධය</h4>
+                    <h4 className="text-base font-black text-slate-800 tracking-tight uppercase">භාෂා හැකියාව</h4>
                     <p className="text-slate-400 font-black text-xs tracking-tight">Official Score: <span className="text-slate-900 text-xl">{data.lang_marks ?? 0}</span> / 100</p>
                   </div>
                   {(data.lang_marks ?? 0) >= 40 && <ShieldCheck className="w-5 h-5 text-emerald-500 mb-1" />}
@@ -350,7 +350,7 @@ function ResultPageContent() {
               { id: 'total_marks', label: 'Overall Result', enabled: true },
               { id: 'iq_marks', label: 'IQ Assessment', enabled: subjectIqEnabled },
               { id: 'gk_marks', label: 'GK Assessment', enabled: subjectGkEnabled },
-              { id: 'lang_marks', label: 'අවබෝධය', enabled: subjectLangEnabled }
+              { id: 'lang_marks', label: 'භාෂා හැකියාව', enabled: subjectLangEnabled }
             ].filter(m => m.enabled).map((mode) => (
               <button
                 key={mode.id}
