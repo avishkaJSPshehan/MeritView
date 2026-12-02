@@ -178,7 +178,7 @@ export default function Leaderboard() {
               { v: "district", l: "District", show: true },
               { v: "iq_ranking", l: "IQ (බුද්ධි)", show: subjectIqEnabled },
               { v: "gk_ranking", l: "GK (සාමාන්‍ය)", show: subjectGkEnabled },
-              { v: "lang_ranking", l: "භාෂා හැකියාව", show: subjectLangEnabled }
+              { v: "lang_ranking", l: "අවබෝධය", show: subjectLangEnabled }
             ].filter(tab => tab.show).map((tab) => (
               <TabsTrigger
                 key={tab.v}
